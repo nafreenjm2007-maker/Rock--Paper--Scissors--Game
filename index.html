@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors | Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="game-header">
+      <span class="badge">Classic Arcade</span>
+      <h1 class="game-title">Rock <span>Paper</span> Scissors</h1>
+      <p class="game-subtitle">Outsmart the CPU in the ultimate hand-to-hand duel.</p>
+    </header>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card player-card" id="playerScoreCard">
+        <span class="score-label">You</span>
+        <strong class="score-value" id="playerScore">0</strong>
+      </div>
+
+      <div class="score-center">
+        <span class="round-pill">Round <strong id="roundCount">0</strong></span>
+        <span class="draws-text">Draws: <strong id="drawScore">0</strong></span>
+        <span class="streak-text">Streak: <strong id="streakCount">0</strong></span>
+      </div>
+
+      <div class="score-card computer-card" id="computerScoreCard">
+        <span class="score-label">Computer</span>
+        <strong class="score-value" id="computerScore">0</strong>
+      </div>
+    </section>
+
+    <!-- Battle Arena -->
+    <section class="arena" aria-label="Battle Arena">
+      <div class="fighter-slot" id="playerSlot">
+        <span class="fighter-tag">Your Pick</span>
+        <div class="choice-display empty" id="playerChoiceDisplay">
+          <span class="placeholder-mark" aria-hidden="true">?</span>
+        </div>
+        <span class="fighter-name" id="playerChoiceName">Waiting</span>
+      </div>
+
+      <div class="vs-divider" aria-hidden="true">
+        <span>VS</span>
+      </div>
+
+      <div class="fighter-slot" id="computerSlot">
+        <span class="fighter-tag">CPU Pick</span>
+        <div class="choice-display empty" id="computerChoiceDisplay">
+          <span class="placeholder-mark" aria-hidden="true">?</span>
+        </div>
+        <span class="fighter-name" id="computerChoiceName">Waiting</span>
+      </div>
+    </section>
+
+    <!-- Result Banner -->
+    <section class="result-banner neutral" id="resultBanner" aria-live="polite">
+      <h2 class="result-title" id="resultTitle">Choose Your Weapon</h2>
+      <p class="result-detail" id="resultDetail">Select Rock, Paper, or Scissors below to begin.</p>
+    </section>
+
+    <!-- Choice Controls -->
+    <section class="controls" aria-label="Game Controls">
+      <button
+        type="button"
+        class="choice-btn"
+        data-choice="rock"
+        aria-label="Choose Rock (Shortcut R)"
+      >
+        <span class="choice-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 33V24C18 21.8 19.8 20 22 20H24C25.5 20 26.8 20.8 27.5 22C28.2 20.2 29.9 19 32 19H33C35 19 36.7 20.2 37.4 22C38.1 20.5 39.6 19.5 41.5 19.5H42.5C45 19.5 47 21.5 47 24V27.5C49.3 28 51 30 51 32.5V37C51 46.4 43.4 53 34 53H29C20.7 53 15 47.2 15 39V36C15 34.3 16.3 33 18 33Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 22V31M37.4 22V31M46.8 27.5V32" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M18 33H33C35.2 33 37 34.8 37 37C37 39.2 35.2 41 33 41H25" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="choice-label">Rock</span>
+        <span class="key-hint">R</span>
+      </button>
+
+      <button
+        type="button"
+        class="choice-btn"
+        data-choice="paper"
+        aria-label="Choose Paper (Shortcut P)"
+      >
+        <span class="choice-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 33V17C20 14.8 21.8 13 24 13C26.2 13 28 14.8 28 17V30" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M28 29V12C28 9.8 29.8 8 32 8C34.2 8 36 9.8 36 12V29" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M36 30V14C36 11.8 37.8 10 40 10C42.2 10 44 11.8 44 14V32" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M44 32V21C44 19 45.6 17.5 47.5 17.5C49.4 17.5 51 19 51 21V38C51 47.4 43.4 55 34 55H30C21.2 55 14 47.8 14 39V32C14 29.8 15.8 28 18 28C19.2 28 20 28.6 20 30" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="choice-label">Paper</span>
+        <span class="key-hint">P</span>
+      </button>
+
+      <button
+        type="button"
+        class="choice-btn"
+        data-choice="scissors"
+        aria-label="Choose Scissors (Shortcut S)"
+      >
+        <span class="choice-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 34L17 14C16.2 11.9 17.4 9.6 19.5 8.9C21.6 8.2 23.9 9.3 24.6 11.4L31 30" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M33 30L39.4 11.4C40.1 9.3 42.4 8.2 44.5 8.9C46.6 9.6 47.8 11.9 47 14L40 34" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M40 34H46.5C49 34 51 36 51 38.5C51 47.6 43.6 55 34.5 55H29.5C20.4 55 13 47.6 13 38.5V36C13 33.8 14.8 32 17 32H24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 39C26 37.5 31 38 35 41" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="choice-label">Scissors</span>
+        <span class="key-hint">S</span>
+      </button>
+    </section>
+
+    <!-- Footer Actions -->
+    <footer class="actions">
+      <button type="button" id="resetBtn" class="reset-btn">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 3v5h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Reset Score</span>
+      </button>
+      <p class="keyboard-tip">Tip: Press <kbd>R</kbd>, <kbd>P</kbd>, or <kbd>S</kbd> to play</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
